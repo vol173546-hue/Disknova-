@@ -1,0 +1,3 @@
+"""Build the Python API executable for the current platform; Windows CI runs this on Windows."""
+import subprocess, sys
+subprocess.check_call([sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', '--onefile', '--name', 'disknova-api', '--distpath', 'backend/dist', '--workpath', 'backend/build', '--hidden-import', 'send2trash', '--collect-all', 'reportlab', '--hidden-import', 'uvicorn.logging', '--hidden-import', 'uvicorn.loops', '--hidden-import', 'uvicorn.loops.auto', '--hidden-import', 'uvicorn.protocols', '--hidden-import', 'uvicorn.protocols.http.auto', '--hidden-import', 'uvicorn.lifespan', '--hidden-import', 'uvicorn.lifespan.on', 'backend/main.py'])

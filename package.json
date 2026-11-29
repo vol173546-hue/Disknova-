@@ -1,0 +1,75 @@
+{
+  "name": "disknova",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first Windows storage analysis desktop application",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:ui\" \"npm:dev:electron\" \"npm:dev:api\"",
+    "dev:ui": "vite --config frontend/vite.config.ts",
+    "dev:electron": "wait-on tcp:5173 && electron desktop/main.cjs",
+    "build:ui": "vite build --config frontend/vite.config.ts",
+    "build:backend": "python scripts/build_backend.py",
+    "dist:win": "npm run build:ui && npm run build:backend && electron-builder --win nsis",
+    "test:backend": "python -m pytest -q",
+    "typecheck": "tsc --noEmit -p frontend/tsconfig.json",
+    "dev:api": "python -m backend.main"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "lucide-react": "^0.468.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "autoprefixer": "^10.4.20",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.5",
+    "wait-on": "^8.0.1",
+    "recharts": "^2.15.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "build": {
+    "appId": "com.disknova.desktop",
+    "productName": "DiskNova",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist-ui/**/*",
+      "desktop/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/dist",
+        "to": "backend"
+      }
+    ],
+    "win": {
+      "icon": "assets/disknova.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "DiskNova-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

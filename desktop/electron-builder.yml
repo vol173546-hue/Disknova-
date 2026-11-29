@@ -1,0 +1,10 @@
+appId: com.disknova.desktop
+productName: DiskNova
+win:
+  target: nsis
+  icon: assets/disknova.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
