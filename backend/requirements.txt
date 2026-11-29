@@ -4,3 +4,4 @@ psutil>=6.1,<7
 pydantic>=2.10,<3
 send2trash>=1.8,<2
 reportlab>=4,<5
+httpx
